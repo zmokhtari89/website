@@ -6,7 +6,7 @@ weight = 2
 
 [extra]
 thumbnail = "demo-web.mp4"
-tags = ["C++", "Python", "Statistical Physics", "Molecular Dynamics", "Active Matter"]
+tags = ["C++", "Python", "Statistical Physics", "Molecular Dynamics", "Active Matter", "Porous Material"]
 +++
 
 ## Problem
