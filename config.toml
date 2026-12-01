@@ -29,6 +29,7 @@ navbar_items = [
         { url = "$BASE_URL/cv", name = "CV" },
         { url = "$BASE_URL/projects", name = "Projects" },
         { url = "$BASE_URL/presentations", name = "Selected Work & Honors" },
+        { url = "$BASE_URL/playground", name = "Playground" },
     ] },
 ]
 
