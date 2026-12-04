@@ -1818,7 +1818,7 @@ window.SCENES = window.SCENES || {};
         const shot = () => { const p = a.body.position, w = BOOK_VIEW.w, h = BOOK_VIEW.h; return { f: G.frame, c: G.snapshot({ x: Math.max(0, Math.min(1600 - w, p.x - w / 2)), y: Math.max(0, Math.min(900 - h, p.y - h / 2)), w, h, px: 300 }) }; };
         if (a.want === 'first') a.first = shot();
         else if (a.want === 'arrive') a.arrive = shot();
-        else if (a.want === 'key') { (a.keys = a.keys || []).push(shot()); if (a.keys.length > 6) a.keys.splice(1, 1); }
+        else if (a.want === 'key') { a.keys = a.keys || []; if (a.keys.length < 2) a.keys.push(shot()); }   // the first two tools it meets
         a.want = null;
         if (G.frame % 20 === 0 && a.body.speed > 0.4) {
           (a.trail = a.trail || []).push(shot());
@@ -2006,22 +2006,22 @@ window.SCENES = window.SCENES || {};
   function tag(a, k) {
     a.tags = a.tags || []; if (a.tags.includes(k)) return;
     a.tags.push(k);
-    if (TOOLS.includes(k) && !a.want) a.want = 'key';     // the first time it meets a tool: a picture of that moment
+    if (TOOLS.includes(k) && a.want !== 'arrive') a.want = 'key';     // the first time it meets a tool: a picture of that moment
   }
-  // the four pictures of an apple's way: just after it dropped, two from the middle, and when it arrived in the basket.
-  // The middle two are the moments it met a tool (the first and the last tool, if it met more than two);
-  // if it met only one tool or none, the rest come from the pictures taken along the way, as far apart in time as possible.
+  // the four pictures of an apple's way:
+  //   1 the moment it met the first tool   2 the moment it met the second tool
+  //   3 halfway (in time) between picture 2 and picture 4   4 the moment it dropped over the basket's rim
+  // Met only one tool: picture 2 is a third of the way from picture 1 to the basket. Met none: picture 1 is just after it dropped.
+  // In-between pictures come from the ones taken every third of a second along the way (the nearest in time).
   function pickWay(G, a) {
-    const trail = a.trail || [], first = a.first || trail[0], arrive = a.arrive || trail[trail.length - 1];
-    const ends = [first, arrive].filter(Boolean), keys = a.keys || [];
-    let mid = keys.length >= 2 ? [keys[0], keys[keys.length - 1]] : keys.slice();
-    while (mid.length < 2) {
-      const have = [...ends, ...mid].map(s => s.f);
-      const pool = trail.filter(s => !have.includes(s.f) && (!first || s.f > first.f) && (!arrive || s.f < arrive.f));
-      if (!pool.length) break;
-      mid.push(pool.reduce((b, s) => (Math.min(...have.map(f => Math.abs(f - s.f))) > Math.min(...have.map(f => Math.abs(f - b.f))) ? s : b)));
-    }
-    const all = [first, ...mid.sort((x, y) => x.f - y.f), arrive].filter(Boolean);
+    const trail = a.trail || [], keys = a.keys || [], used = [];
+    const arrive = a.arrive || trail[trail.length - 1];
+    const near = (f) => { const pool = trail.filter(s => !used.includes(s) && s !== arrive); return pool.length ? pool.reduce((b, s) => (Math.abs(s.f - f) < Math.abs(b.f - f) ? s : b)) : null; };
+    const p1 = keys[0] || a.first || trail[0]; used.push(p1);
+    const end = arrive ? arrive.f : (p1 ? p1.f : 0);
+    const p2 = keys[1] || (p1 && near(p1.f + (end - p1.f) / 3)); used.push(p2);
+    const p3 = p2 && near((p2.f + end) / 2);
+    const all = [p1, p2, p3, arrive].filter((s, i, l) => s && l.indexOf(s) === i).sort((x, y) => x.f - y.f);
     return all.length ? all : [{ f: 0, c: G.snapshot(BOOK_VIEW) }];
   }
   // older saves kept one picture per apple
