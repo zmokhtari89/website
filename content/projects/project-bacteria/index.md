@@ -2,7 +2,7 @@
 title = "Active Filaments in Porous Media"
 description = "How flexibility and activity govern the motion of elongated self-propelled agents in cluttered environments."
 date = 2026-05-04
-weight = 2
+weight = 3
 
 [extra]
 thumbnail = "demo-web.mp4"

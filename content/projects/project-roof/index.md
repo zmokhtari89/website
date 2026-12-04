@@ -2,7 +2,7 @@
 title = "Satellite Roof Segmentation"
 description = "Binary semantic segmentation of rooftops from satellite imagery."
 date = 2026-05-04
-weight = 1
+weight = 7
 
 [extra]
 thumbnail = "thumb.png"

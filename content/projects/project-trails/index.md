@@ -2,7 +2,7 @@
 title = "Trail Formation in Signalling Agents"
 description = "From local message-passing to system-wide patterns: simulations and PDEs of self-organising active matter."
 date = 2026-05-04
-weight = 4
+weight = 1
 
 [extra]
 thumbnail = "demo-web.mp4"

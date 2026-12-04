@@ -2,7 +2,7 @@
 title = "Bacteria Scanning a Porous Environment"
 description = "A density-sensing tumbling strategy that speeds up active particles in crowded media by up to two orders of magnitude."
 date = 2026-11-13
-weight = 3
+weight = 2
 
 [extra]
 thumbnail = "demo-web.mp4"

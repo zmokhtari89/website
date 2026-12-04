@@ -2,7 +2,7 @@
 title = "Sheep Herd RL"
 description = "Does clustering emerge from individual foraging pressure alone, with no reward for staying together?"
 date = 2026-07-08
-weight = 6
+weight = 8
 
 [extra]
 thumbnail = "food_N10_F10.mp4"

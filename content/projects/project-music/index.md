@@ -2,7 +2,7 @@
 title = "K-Means Klang: Audio Clustering"
 description = "Unsupervised discovery of acoustic patterns in music."
 date = 2026-05-04
-weight = 2
+weight = 4
 
 [extra]
 thumbnail = "thumb.png"

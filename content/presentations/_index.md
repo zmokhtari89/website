@@ -1,10 +1,10 @@
 +++
-title = "Research"
+title = "Publications"
 description = "Publications, talks, and funding."
 template = "section.html"
 +++
 
-## Publications
+## Papers
 
 Publications (complete list on [Google Scholar](https://scholar.google.com/citations?user=vjDY4AgAAAAJ&hl=en)).
 
