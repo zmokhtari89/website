@@ -1,12 +1,12 @@
 +++
-title = "Selected Work & Honors"
-description = "Publications, talks, and recognition."
+title = "Research"
+description = "Publications, talks, and funding."
 template = "section.html"
 +++
 
 ## Publications
 
-Selected Publications (complete list on [Google Scholar](https://scholar.google.com/citations?user=YOUR_ID)).
+Publications (complete list on [Google Scholar](https://scholar.google.com/citations?user=vjDY4AgAAAAJ&hl=en)).
 
 - **Z. Mokhtari**, R.I.A. Patterson, F. Höfling.
   *Spontaneous trail formation in populations of auto-chemotactic walkers.*
@@ -38,7 +38,7 @@ Selected Publications (complete list on [Google Scholar](https://scholar.google.
   Contributed talk on signalling active matter and the hydrodynamic limit.
   [Abstract](https://www.dpg-verhandlungen.de/year/2024/conference/berlin/static/dy30.pdf#4).
 
-## Awards
+## Funding
 
 - **Hanna Neumann Fellowship** (2024) — MATH+ Berlin Mathematics Research Center.
   Awarded to outstanding female mathematicians for postdoctoral research.
