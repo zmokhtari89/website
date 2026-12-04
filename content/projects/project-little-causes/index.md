@@ -17,7 +17,7 @@ The first scene is *An Apple for the Hedgehog*; more scenes, with different rule
 
 <div class="columns is-centered mt-5 mb-5">
   <div class="column is-8">
-    <a href="/playground/hedgehog/" class="card-link">
+    <a href="hedgehog/" class="card-link">
       <div class="card">
         <div class="card-image">
           <figure class="image is-4by3">
