@@ -1,5 +1,5 @@
 # The URL the site will be built for
-base_url = "https://zmokhtari89.github.io/website"
+base_url = "https://zmokhtari89.github.io"
 title = "Zahra Mokhtari"
 description = "A short tagline about you."
 theme = "DeepThought"
