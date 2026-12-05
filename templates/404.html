@@ -4,7 +4,8 @@
 {% block content %}
 {# Forward old addresses to their new places:
    - zmokhtari89.github.io/website/...  (before the repo was renamed)
-   - /playground/...                    (before the game became a project) #}
+   - /playground/...                    (before the game became a project)
+   - /projects/project-little-causes/... (before the project was renamed Zigzag) #}
 <script>
   (function () {
     var p = window.location.pathname;
@@ -14,8 +15,11 @@
     }
     if (q === "/playground" || q.indexOf("/playground/") === 0) {
       q = q.indexOf("/playground/hedgehog") === 0
-        ? "/projects/project-little-causes/hedgehog/"
-        : "/projects/project-little-causes/";
+        ? "/projects/project-zigzag/hedgehog/"
+        : "/projects/project-zigzag/";
+    }
+    if (q.indexOf("/projects/project-little-causes") === 0) {
+      q = "/projects/project-zigzag" + q.slice("/projects/project-little-causes".length);
     }
     if (q !== p) {
       window.location.replace(q + window.location.search + window.location.hash);
